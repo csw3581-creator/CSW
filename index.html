@@ -307,9 +307,12 @@ function linksDaEmpresa(i){
   }
   const wa = (i.whatsapp || "").trim();
   if(wa){
-    const num = wa.replace(/\D/g, "");
-    if(/^https?:\/\//i.test(wa) || /[a-z]/i.test(wa)) r.push(["WhatsApp", url(wa)]);
-    else if(num.length >= 10) r.push(["WhatsApp", "https://wa.me/" + (num.length <= 11 ? "55" + num : num)]);
+    if(/^https?:\/\/|wa\.me|whatsapp\.com/i.test(wa)) r.push(["WhatsApp", url(wa)]);
+    else {
+      let num = wa.replace(/\D/g, "").replace(/^0+/, "");
+      if(num.length === 10 || num.length === 11) num = "55" + num;
+      if(num.length >= 12) r.push(["WhatsApp", "https://api.whatsapp.com/send?phone=" + num]);
+    }
   }
   const mp = (i.maps || "").trim();
   if(mp){
