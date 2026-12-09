@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CSW | SISTEMA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  color-scheme:dark;
+  --ink:#f5f7ff;
+  --blue:#4778ff;
+  --blue-2:#6b91ff;
+  --bg:#080b13;
+  --panel:#101725;
+  --panel-2:#141e30;
+  --field:#0b1220;
+  --line:rgba(151,174,220,.15);
+  --soft:#93a2bd;
+  --red:#ff858b;
+  --green:#55d6a2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font:15px/1.55 Figtree,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 80% -10%,rgba(49,91,190,.16),transparent 38%),
+    var(--bg);
+}
+h1,h2,h3{font-family:"Bricolage Grotesque",Arial,sans-serif;line-height:1.15;letter-spacing:-.025em}
+input,textarea,button{font:inherit;color:inherit}
+input,textarea{
+  width:100%;padding:12px 14px;margin-top:7px;
+  border:1px solid var(--line);border-radius:11px;
+  background:var(--field);transition:border-color .2s,box-shadow .2s;
+}
+input::placeholder,textarea::placeholder{color:#65748e}
+input:focus,textarea:focus{outline:0;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(71,120,255,.13)}
+textarea{min-height:140px;resize:vertical}
+label{display:block;font-weight:600;font-size:13px;color:#c8d2e5}
+:focus-visible{outline:3px solid #8eabff;outline-offset:3px}
+button{
+  border:1px solid transparent;border-radius:11px;padding:11px 17px;
+  font-weight:700;cursor:pointer;background:var(--blue);color:#fff;
+  transition:transform .18s,background .18s,border-color .18s,box-shadow .18s;
+}
+button:hover{background:#5c87ff;transform:translateY(-1px);box-shadow:0 7px 20px rgba(40,91,220,.2)}
+button:active{transform:translateY(0)}
+button.sec{background:#1a263b;border-color:rgba(160,184,230,.12);color:#dce6fa}
+button.sec:hover{background:#253653;border-color:rgba(160,184,230,.28)}
+button.del{background:rgba(150,40,54,.16);border-color:rgba(255,133,139,.18);color:#ff9da2}
+button.del:hover{background:rgba(180,48,65,.28)}
+#gate{
+  min-height:100vh;display:grid;place-items:center;padding:24px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(53,101,220,.2),transparent 48%),
+    linear-gradient(145deg,#080c16,#0a1020 55%,#080b13);
+}
+#gate form{
+  width:min(410px,100%);padding:38px 36px 34px;
+  border-radius:23px;border:1px solid rgba(151,174,220,.19);
+  background:linear-gradient(155deg,rgba(20,30,49,.97),rgba(12,19,32,.98));
+  box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.035);
+  position:relative;overflow:hidden;
+}
+#gate form:before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,transparent,var(--blue-2),#9ab2ff,transparent);
+}
+#gate img.logo-login{
+  width:100%;max-width:205px;height:116px;object-fit:contain;
+  margin:0 auto 22px;border-radius:0;
+  filter:drop-shadow(0 10px 22px rgba(60,105,235,.13));
+}
+#gate p{color:var(--soft);margin-bottom:17px;text-align:center}
+#gate p.login-intro{font-size:13px;margin-bottom:22px}
+#gate label{font-size:13px}
+#gate button{width:100%;margin-top:17px;padding:13px}
+#gate #erro{color:var(--red);margin:12px 0 0;min-height:22px;font-size:13px}
+#app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+aside{
+  background:rgba(9,14,24,.94);border-right:1px solid var(--line);
+  color:#fff;padding:25px 15px 18px;display:flex;flex-direction:column;gap:7px;
+  position:sticky;top:0;height:100vh;backdrop-filter:blur(18px);
+}
+aside .brand{
+  display:flex;align-items:center;gap:12px;padding:3px 10px 23px;
+  margin-bottom:10px;border-bottom:1px solid var(--line);
+}
+aside .brand img{width:47px;height:47px;object-fit:contain;border-radius:10px}
+aside .brand-copy{min-width:0}
+aside .brand h2{font-size:21px;letter-spacing:.04em}
+aside .brand p{color:var(--soft);font-size:11px;padding:4px 0 0;letter-spacing:.04em}
+aside button{
+  width:100%;background:transparent;text-align:left;font-weight:600;
+  color:#9eacc5;border:1px solid transparent;padding:11px 13px;
+  display:flex;align-items:center;gap:10px;
+}
+aside button:before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:#52627e;flex:0 0 auto;transition:background .2s;
+}
+aside button:hover{background:rgba(255,255,255,.045);color:#fff;box-shadow:none;transform:none}
+aside button.on{
+  background:linear-gradient(100deg,rgba(71,120,255,.22),rgba(71,120,255,.08));
+  border-color:rgba(91,137,255,.22);color:#fff;font-weight:700;
+}
+aside button.on:before{background:#78a0ff;box-shadow:0 0 12px #4778ff}
+aside .fim{margin-top:auto;color:#ff9da2}
+aside .fim:before{background:#ff858b}
+main{padding:38px clamp(20px,4vw,58px);width:100%;min-width:0;max-width:1600px;margin:0 auto}
+.main-head{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding-bottom:22px;margin-bottom:30px;border-bottom:1px solid var(--line);
+}
+.main-brand{display:flex;align-items:center;gap:12px;color:#9eacc5;font-size:11px;font-weight:700;letter-spacing:.13em}
+.main-brand img{width:38px;height:38px;object-fit:contain;border-radius:8px}
+.main-brand span{display:block}
+.main-brand strong{display:block;color:#eef3ff;font-size:13px;letter-spacing:.08em}
+.main-status{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.main-status:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px rgba(85,214,162,.6)}
+main h1{font-size:clamp(28px,3vw,36px);margin-bottom:22px}
+.box{
+  background:linear-gradient(145deg,rgba(18,27,43,.96),rgba(14,22,36,.96));
+  border:1px solid var(--line);border-radius:17px;padding:23px;
+  margin-bottom:22px;box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.wide{grid-column:1/-1}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between;align-items:flex-start}
+.mt{margin-top:17px}
+.item{
+  background:linear-gradient(145deg,rgba(17,26,42,.96),rgba(13,21,35,.96));
+  border:1px solid var(--line);border-radius:15px;padding:19px;
+  margin-top:13px;overflow-wrap:anywhere;transition:border-color .2s,transform .2s;
+}
+.item:hover{border-color:rgba(111,148,230,.32);transform:translateY(-1px)}
+.item h3{font-size:19px;margin-bottom:5px}
+.muted{color:var(--soft);font-size:12px}
+a{color:#8eafff;font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+.links{margin-top:12px}
+.links a{
+  background:#1a263b;border:1px solid rgba(160,184,230,.12);border-radius:9px;
+  padding:7px 12px;font-size:13px;color:#dce6fa;transition:background .18s,border-color .18s;
+}
+.links a:hover{background:#253653;border-color:rgba(160,184,230,.28);text-decoration:none}
+pre{
+  background:#0a111e;border:1px solid rgba(151,174,220,.1);
+  border-radius:11px;padding:14px;margin-top:12px;max-height:240px;
+  overflow:auto;white-space:pre-wrap;font-size:13px;color:#c5d2e9;
+}
+#busca{max-width:100%;margin:0 0 8px;padding:13px 16px;background:#0e1727}
+.checks{gap:8px}
+.checks label{
+  display:flex;gap:7px;align-items:center;background:#0b1423;
+  border:1px solid var(--line);border-radius:9px;padding:8px 11px;
+  cursor:pointer;font-size:12px;color:#aebbd2;transition:.2s;
+}
+.checks label:has(:checked){background:rgba(71,120,255,.18);border-color:rgba(91,137,255,.45);color:#e8efff}
+.checks input{width:auto;margin:0;accent-color:var(--blue)}
+.vazio{
+  text-align:center;color:var(--soft);padding:48px 20px;
+  background:rgba(16,23,37,.55);border:1px dashed var(--line);border-radius:15px;
+}
+@media(max-width:800px){
+  #app{grid-template-columns:1fr}
+  aside{
+    height:auto;position:sticky;top:0;z-index:5;flex-direction:row;
+    align-items:center;overflow-x:auto;padding:10px 12px;gap:5px;
+    border-right:0;border-bottom:1px solid var(--line);
+  }
+  aside .brand{padding:0 10px 0 2px;margin:0 5px 0 0;border:0;flex:0 0 auto}
+  aside .brand img{width:34px;height:34px}
+  aside .brand h2{font-size:16px}
+  aside .brand p{display:none}
+  aside button{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px}
+  aside button:before{display:none}
+  aside .fim{margin:0}
+  main{padding:25px 18px 40px}
+  .main-head{margin-bottom:24px}
+}
+@media(max-width:560px){
+  #gate{padding:16px}
+  #gate form{padding:30px 23px}
+  #gate img.logo-login{height:94px;max-width:175px;margin-bottom:17px}
+  .main-brand{font-size:9px;letter-spacing:.08em;gap:8px}
+  .main-brand img{width:32px;height:32px}
+  .main-brand strong{font-size:11px}
+  .main-status{font-size:0}
+  .main-status:before{width:8px;height:8px}
+  main{padding:20px 13px 32px}
+  main h1{margin-bottom:17px}
+  .box{padding:17px}
+  .grid{grid-template-columns:1fr;gap:13px}
+  .wide{grid-column:auto}
+  .item{padding:15px}
+  .item .top{gap:13px}
+  .item .top>.row{width:100%}
+  .item .top>.row button{flex:1}
+  .checks{display:grid;grid-template-columns:1fr 1fr}
+  .checks label{border-radius:8px;padding:8px;font-size:11px}
+}
+
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form id="login">
+    <p class="login-intro">SISTEMA EXCLUSIVO PARA SÓCIOS<br>Digite a senha para abrir o painel.</p>
+    <label>Senha<input id="senha" type="password" autofocus></label>
+    <button>Entrar</button>
+    <p id="erro" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside id="menu"></aside>
+  <main>
+    <div class="main-head">
+      <div class="main-brand">
+        <img src="cswImagem.png" alt="Logo CSW">
+        <span><strong>CSW</strong>PAINEL OPERACIONAL</span>
+      </div>
+      <div class="main-status">Sistema conectado</div>
+    </div>
+    <h1 id="titulo"></h1>
+    <form class="box" id="form">
+      <div class="grid" id="campos"></div>
+      <div class="row mt">
+        <button id="salvar">Adicionar</button>
+        <button type="button" class="sec" id="cancelar" hidden>Cancelar edição</button>
+      </div>
+    </form>
+    <input id="busca" type="search" placeholder="Buscar nesta aba...">
+    <div id="lista"></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const SENHA = "123";
+const SUPA_URL = "https://rgmyoxuqdsnroguwlwdu.supabase.co";
+const SUPA_KEY = "sb_publishable_lHJnPcAgSKcNhz7VvdoNLA_M35IDWEW";
+const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+/* Abas: [campo, rótulo, tipo]. "privada:true" = só neste computador. */
+const ABAS = {
+  empresas: {nome:"Empresas", campos:[["titulo","Nome da empresa"],["segmento","Segmento"],["instagram","Instagram (link ou @usuário)","link"],["whatsapp","WhatsApp (número com DDD ou link)","link"],["maps","Google Maps (link ou endereço)","link"],["data","Primeiro contato","date"],["texto","Observações para quem vai fazer o site","area"]]},
+  codigos:  {nome:"Códigos", campos:[["titulo","Nome do código"],["texto","Código","area"]]},
+  prompts:  {nome:"Prompts", campos:[["titulo","Nome do prompt"],["texto","Prompt","area"]]},
+  arquivos: {nome:"Arquivos", campos:[["titulo","Nome do arquivo"],["arquivo","Arquivo (até 1 MB)","file"]]},
+  senhas:   {nome:"Senhas", campos:[["titulo","Serviço"],["usuario","Usuário ou e-mail"],["segredo","Senha","password"],["texto","Observações","area"]]},
+  lembretes:{nome:"Lembretes", campos:[["titulo","O que lembrar"],["data","Data","date"],["texto","Detalhes","area"]]},
+  historico:{nome:"Histórico", campos:[]},
+  minhas:   {nome:"Só meu", campos:[["titulo","Título"],["texto","Anotação","area"]], privada:true}
+};
+const ETAPAS = ["Contato feito","Respondeu","Recebeu demonstração","Interessado","Recebeu proposta","Fechou negócio","Site pronto"];
+
+/* ===== DADOS ===== */
+let dados = {};      // compartilhado (banco online)
+let privado = [];    // só neste computador (localStorage)
+
+async function ler(){
+  const {data, error} = await sb.from("painel").select("valor").eq("chave","compartilhado").single();
+  if(error) return false;
+  dados = data.valor || {};
+  Object.keys(ABAS).forEach(a => { if(!ABAS[a].privada) dados[a] = dados[a] || []; });
+  privado = JSON.parse(localStorage.getItem("ccw-privado") || "[]");
+  return true;
+}
+async function gravar(){
+  const {error} = await sb.from("painel")
+    .update({valor: dados, atualizado_em: new Date().toISOString()})
+    .eq("chave","compartilhado");
+  if(error){ alert("Não foi possível salvar. Verifique a conexão."); return false; }
+  return true;
+}
+const minhaLista = () => ABAS[aba].privada ? privado : dados[aba];
+async function salvar(){
+  if(ABAS[aba].privada){ localStorage.setItem("ccw-privado", JSON.stringify(privado)); return true; }
+  return gravar();
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const dataBR = v => v ? new Date(v + "T12:00").toLocaleDateString("pt-BR") : "";
+const url = v => /^https?:\/\//i.test(v) ? v : "https://" + v;
+let aba = "empresas", editando = null, quem = "";
+
+/* Monta os links de contato da empresa (aceita link completo ou só o @, número ou endereço) */
+function linksDaEmpresa(i){
+  const r = [];
+  const ig = (i.instagram || "").trim();
+  if(ig){
+    const usuario = ig.replace(/^@/, "");
+    r.push(["Instagram", /^[\w.]+$/.test(usuario) && !/\.(com|br)$/i.test(usuario) ? "https://instagram.com/" + usuario : url(ig)]);
+  }
+  const wa = (i.whatsapp || "").trim();
+  if(wa){
+    const num = wa.replace(/\D/g, "");
+    if(/^https?:\/\//i.test(wa) || /[a-z]/i.test(wa)) r.push(["WhatsApp", url(wa)]);
+    else if(num.length >= 10) r.push(["WhatsApp", "https://wa.me/" + (num.length <= 11 ? "55" + num : num)]);
+  }
+  const mp = (i.maps || "").trim();
+  if(mp){
+    const ehLink = /^https?:\/\//i.test(mp) || /^(www\.)?(maps\.app\.goo\.gl|goo\.gl\/maps|google\.[a-z.]+\/maps)/i.test(mp);
+    r.push(["Google Maps", ehLink ? url(mp) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mp)]);
+  }
+  if(i.link) r.push(["Link da empresa", url(i.link)]); /* empresas antigas, cadastradas com um link só */
+  return r;
+}
+
+function registrar(acao, nome){
+  dados.historico.unshift({id:Date.now(), titulo:`${quem} ${acao} “${nome}”`, quando:new Date().toLocaleString("pt-BR")});
+  dados.historico = dados.historico.slice(0,50);
+}
+
+function abrir(nova){
+  aba = nova; editando = null;
+  document.querySelectorAll("[data-aba]").forEach(b => b.classList.toggle("on", b.dataset.aba === aba));
+  $("titulo").textContent = ABAS[aba].nome;
+  $("busca").value = "";
+  $("form").hidden = aba === "historico";
+  $("campos").innerHTML = ABAS[aba].campos.map(([id,rotulo,tipo="text"]) =>
+    `<label class="${tipo === "area" ? "wide" : ""}">${rotulo}${
+      tipo === "area" ? `<textarea name="${id}"></textarea>`
+      : `<input name="${id}" type="${tipo === "link" ? "text" : tipo}" ${id === "titulo" && aba !== "arquivos" ? "required" : ""}>`
+    }</label>`).join("");
+  limpar(); listar();
+}
+
+function limpar(){
+  editando = null; $("form").reset();
+  $("salvar").textContent = "Adicionar"; $("cancelar").hidden = true;
+}
+
+function listar(){
+  const q = $("busca").value.toLowerCase();
+  const itens = minhaLista().filter(i => [i.titulo,i.segmento,i.texto,i.autor].join(" ").toLowerCase().includes(q));
+  $("lista").innerHTML = itens.map(i => {
+    if(aba === "historico") return `<div class="item">${esc(i.titulo)}<div class="muted">${esc(i.quando)}</div></div>`;
+    const links = aba === "empresas" ? linksDaEmpresa(i) : [];
+    return `<article class="item" data-id="${i.id}">
+      <div class="row top">
+        <div><h3>${esc(i.titulo)}</h3><div class="muted">${[esc(i.segmento), dataBR(i.data), esc(i.usuario)].filter(Boolean).join(" | ")}</div>${aba === "empresas" ? `<div class="muted">Adicionada por: ${i.autor ? esc(i.autor) : "não registrado"}</div>` : ""}</div>
+        <div class="row">
+          ${i.texto && aba !== "empresas" ? `<button class="sec" data-acao="copiar" data-campo="texto">Copiar</button>` : ""}
+          ${i.segredo ? `<button class="sec" data-acao="ver">Mostrar</button><button class="sec" data-acao="copiar" data-campo="segredo">Copiar senha</button>` : ""}
+          ${aba !== "arquivos" ? `<button class="sec" data-acao="editar">Editar</button>` : ""}
+          <button class="del" data-acao="excluir">Excluir</button>
+        </div>
+      </div>
+      ${links.length ? `<div class="row links">${links.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>` : ""}
+      ${i.segredo ? `<pre class="segredo">••••••••</pre>` : ""}
+      ${i.texto ? `<pre>${esc(i.texto)}</pre>` : ""}
+      ${i.conteudo ? `<a href="${esc(i.conteudo)}" download="${esc(i.nomeArquivo)}">Baixar ${esc(i.nomeArquivo)}</a>` : ""}
+      ${aba === "empresas" ? `<div class="row checks mt">${ETAPAS.map((e,n) => `<label><input type="checkbox" data-etapa="${n}" ${i.etapas?.[n] ? "checked" : ""}>${e}</label>`).join("")}</div>` : ""}
+    </article>`;
+  }).join("") || `<div class="vazio">${q ? "Nada encontrado." : "Nada por aqui ainda."}</div>`;
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const item = {};
+  for(const [id,,tipo] of ABAS[aba].campos){
+    const el = $("form").elements[id];
+    if(tipo !== "file"){ item[id] = id === "texto" ? el.value : el.value.trim(); continue; }
+    const f = el.files[0];
+    if(!f || f.size > 1048576){ alert("Escolha um arquivo de até 1 MB."); return; }
+    item.nomeArquivo = f.name;
+    item.titulo = item.titulo || f.name;
+    item.conteudo = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); });
+  }
+  const lista = minhaLista();
+  const atual = lista.find(i => i.id === editando);
+  if(atual) Object.assign(atual, item);
+  else lista.unshift({id:Date.now(), ...item, ...(aba === "empresas" ? {autor:quem} : {})});
+  if(!ABAS[aba].privada) registrar(atual ? "editou" : "adicionou", item.titulo);
+  if(!(await salvar())){ await ler(); listar(); return; }
+  limpar(); listar();
+};
+
+$("lista").onclick = async e => {
+  const botao = e.target.closest("[data-acao]");
+  if(!botao) return;
+  const card = botao.closest("[data-id]");
+  const item = minhaLista().find(i => i.id == card.dataset.id);
+  const acao = botao.dataset.acao;
+  if(acao === "copiar"){
+    navigator.clipboard.writeText(item[botao.dataset.campo]).then(() => botao.textContent = "Copiado!", () => alert("Não consegui copiar."));
+  }
+  if(acao === "ver"){
+    const alvo = card.querySelector(".segredo"), oculto = botao.textContent === "Mostrar";
+    alvo.textContent = oculto ? item.segredo : "••••••••";
+    botao.textContent = oculto ? "Ocultar" : "Mostrar";
+  }
+  if(acao === "editar"){
+    editando = item.id;
+    ABAS[aba].campos.forEach(([id]) => $("form").elements[id].value = item[id] || "");
+    $("salvar").textContent = "Salvar alterações"; $("cancelar").hidden = false;
+    $("form").scrollIntoView({behavior:"smooth"});
+  }
+  if(acao === "excluir" && confirm(`Excluir “${item.titulo}”?`)){
+    const lista = minhaLista();
+    lista.splice(lista.indexOf(item), 1);
+    if(!ABAS[aba].privada) registrar("excluiu", item.titulo);
+    if(!(await salvar())){ await ler(); }
+    limpar(); listar();
+  }
+};
+
+$("lista").onchange = async e => {
+  const n = e.target.dataset.etapa;
+  if(n === undefined) return;
+  const item = dados.empresas.find(i => i.id == e.target.closest("[data-id]").dataset.id);
+  item.etapas = item.etapas || {};
+  item.etapas[n] = e.target.checked;
+  registrar((e.target.checked ? "marcou " : "desmarcou ") + ETAPAS[n] + " em", item.titulo);
+  await gravar();
+  listar();
+};
+
+$("cancelar").onclick = limpar;
+$("busca").oninput = listar;
+
+/* ===== LOGIN ===== */
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  if($("senha").value !== SENHA){ $("erro").textContent = "Senha incorreta. Tente de novo."; $("senha").select(); return; }
+  quem = (prompt("Quem está usando? (seu nome)") || "").trim() || "Alguém";
+  $("senha").value = "";
+  if(!(await ler())){ $("erro").textContent = "Sem conexão com o banco de dados."; return; }
+  $("gate").hidden = true; $("app").hidden = false;
+  $("menu").innerHTML = `<div class="brand"><img src="cswImagem.png" alt="Logo CSW"><div class="brand-copy"><h2>CSW</h2><p>PAINEL OPERACIONAL</p></div></div>` + Object.entries(ABAS).map(([k,v]) => `<button data-aba="${k}">${v.nome}</button>`).join("") + `<button class="fim" id="sair">Sair</button>`;
+  document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => abrir(b.dataset.aba));
+  $("sair").onclick = () => location.reload();
+  abrir("empresas");
+  /* Atualiza sozinho a cada 20 s para você ver o que o colega fez */
+  setInterval(async () => {
+    if(ABAS[aba].privada || editando) return;
+    if(await ler()) listar();
+  }, 20000);
+};
+</script>
+</body>
+</html>
