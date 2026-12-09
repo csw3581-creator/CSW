@@ -255,7 +255,7 @@ const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 
 /* Abas: [campo, rótulo, tipo]. "privada:true" = só neste computador. */
 const ABAS = {
-  empresas: {nome:"Empresas", campos:[["titulo","Nome da empresa"],["segmento","Segmento"],["instagram","Instagram (link ou @usuário)","link"],["whatsapp","WhatsApp (número com DDD ou link)","link"],["maps","Google Maps (link ou endereço)","link"],["data","Primeiro contato","date"],["texto","Observações para quem vai fazer o site","area"]]},
+  empresas: {nome:"Empresas", campos:[["titulo","Nome da empresa"],["segmento","Segmento"],["instagram","Instagram (link ou @usuário)","link"],["whatsapp","WhatsApp (cole o link do contato, ex.: wa.me/5566999999999)","link"],["maps","Google Maps (link ou endereço)","link"],["data","Primeiro contato","date"],["texto","Observações para quem vai fazer o site","area"]]},
   codigos:  {nome:"Códigos", campos:[["titulo","Nome do código"],["texto","Código","area"]]},
   prompts:  {nome:"Prompts", campos:[["titulo","Nome do prompt"],["texto","Prompt","area"]]},
   arquivos: {nome:"Arquivos", campos:[["titulo","Nome do arquivo"],["arquivo","Arquivo (até 1 MB)","file"]]},
