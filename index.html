@@ -258,6 +258,7 @@ const ABAS = {
   empresas: {nome:"Empresas", campos:[["titulo","Nome da empresa"],["segmento","Segmento"],["instagram","Instagram (link ou @usuário)","link"],["whatsapp","WhatsApp","link"],["maps","Google Maps (link ou endereço)","link"],["site","Link do site pronto (opcional)","link"],["data","Primeiro contato","date"],["texto","Observações para quem vai fazer o site","area"]]},
   codigos:  {nome:"Códigos", campos:[["titulo","Nome do código"],["texto","Código","area"]]},
   prompts:  {nome:"Prompts", campos:[["titulo","Nome do prompt"],["texto","Prompt","area"]]},
+  mensagens:{nome:"Mensagens", campos:[["titulo","Título da mensagem"],["categoria","Categoria"],["canal","Canal"],["texto","Mensagem pronta","area"],["observacoes","Observações (opcional)","area"]]},
   arquivos: {nome:"Arquivos", campos:[["titulo","Nome do arquivo"],["arquivo","Arquivo (até 1 MB)","file"]]},
   senhas:   {nome:"Senhas", campos:[["titulo","Serviço"],["usuario","Usuário ou e-mail"],["segredo","Senha","password"],["texto","Observações","area"]]},
   lembretes:{nome:"Lembretes", campos:[["titulo","O que lembrar"],["data","Data","date"],["texto","Detalhes","area"]]},
@@ -350,13 +351,13 @@ function limpar(){
 
 function listar(){
   const q = $("busca").value.toLowerCase();
-  const itens = minhaLista().filter(i => [i.titulo,i.segmento,i.texto,i.autor,i.site].join(" ").toLowerCase().includes(q));
+  const itens = minhaLista().filter(i => [i.titulo,i.segmento,i.texto,i.autor,i.site,i.categoria,i.canal,i.observacoes].join(" ").toLowerCase().includes(q));
   $("lista").innerHTML = itens.map(i => {
     if(aba === "historico") return `<div class="item">${esc(i.titulo)}<div class="muted">${esc(i.quando)}</div></div>`;
     const links = aba === "empresas" ? linksDaEmpresa(i) : [];
     return `<article class="item" data-id="${i.id}">
       <div class="row top">
-        <div><h3>${esc(i.titulo)}</h3><div class="muted">${[esc(i.segmento), dataBR(i.data), esc(i.usuario)].filter(Boolean).join(" | ")}</div>${aba === "empresas" ? `<div class="muted">Adicionada por: ${i.autor ? esc(i.autor) : "não registrado"}</div>` : ""}</div>
+        <div><h3>${esc(i.titulo)}</h3><div class="muted">${[esc(i.segmento), dataBR(i.data), esc(i.usuario), ...(aba === "mensagens" ? [esc(i.categoria), esc(i.canal)] : [])].filter(Boolean).join(" | ")}</div>${aba === "empresas" ? `<div class="muted">Adicionada por: ${i.autor ? esc(i.autor) : "não registrado"}</div>` : ""}</div>
         <div class="row">
           ${i.texto && aba !== "empresas" ? `<button class="sec" data-acao="copiar" data-campo="texto">Copiar</button>` : ""}
           ${i.segredo ? `<button class="sec" data-acao="ver">Mostrar</button><button class="sec" data-acao="copiar" data-campo="segredo">Copiar senha</button>` : ""}
@@ -367,6 +368,7 @@ function listar(){
       ${links.length ? `<div class="row links">${links.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>` : ""}
       ${i.segredo ? `<pre class="segredo">••••••••</pre>` : ""}
       ${i.texto ? `<pre>${esc(i.texto)}</pre>` : ""}
+      ${aba === "mensagens" && i.observacoes ? `<div class="muted mt">Observações: ${esc(i.observacoes)}</div>` : ""}
       ${i.conteudo ? `<a href="${esc(i.conteudo)}" download="${esc(i.nomeArquivo)}">Baixar ${esc(i.nomeArquivo)}</a>` : ""}
       ${aba === "empresas" ? `<div class="row checks mt">${ETAPAS.map((e,n) => `<label><input type="checkbox" data-etapa="${n}" ${i.etapas?.[n] ? "checked" : ""}>${e}</label>`).join("")}</div>` : ""}
     </article>`;
